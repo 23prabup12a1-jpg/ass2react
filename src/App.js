@@ -1,23 +1,39 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useState } from "react";
+import "./App.css";
+
+import Header from "./components/Header";
+import LoginPage from "./components/LoginPage";
+import EcoTracker from "./components/EcoTracker";
+import GroupOrders from "./components/GroupOrders";
+import Restaurants from "./components/Restaurants";
+import Footer from "./components/Footer";
 
 function App() {
+  const [isLoggedIn, setIsLoggedIn] = useState(false);
+  const [username, setUsername] = useState("");
+
+  const handleLogin = (user) => {
+    setUsername(user);
+    setIsLoggedIn(true);
+  };
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
+    <div>
+      {isLoggedIn ? (
+        <div className="app-container">
+          <Header username={username} cartCount={0} />
+
+          <main className="dashboard">
+            <EcoTracker />
+            <GroupOrders />
+            <Restaurants />
+          </main>
+
+          <Footer />
+        </div>
+      ) : (
+        <LoginPage onLogin={handleLogin} />
+      )}
     </div>
   );
 }
